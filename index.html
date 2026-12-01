@@ -379,6 +379,14 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
     <div class="tm">코드가 없으신가요? <a href="https://kcstsa.or.kr/#contact" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">협회 무료 가입</a>하시면 바로 메일로 받습니다.</div>
   </div></div>
 
+<div class="mcm" id="okm" onclick="if(event.target===this)this.classList.remove('on')"><div class="qcard" style="max-width:460px;text-align:center"><button type="button" class="x" onclick="$('okm').classList.remove('on')" aria-label="닫기">×</button>
+  <div style="width:64px;height:64px;border-radius:50%;background:#EEF8F1;color:#0E7A3B;font-size:34px;line-height:64px;margin:6px auto 12px">✓</div>
+  <h3 style="margin:0 0 8px;font-size:22px;color:#0E2A54">신청이 접수되었습니다</h3>
+  <p style="margin:0 0 14px;color:#33475b;font-size:15px;line-height:1.7">진단번호 <b id="okno"></b><br>협회 담당자가 <b>영업일 3일 안에</b> 연락드립니다.<br><small style="color:#5b6b7c">연락받으실 이메일: <b id="okem"></b></small></p>
+  <p id="okmem" style="display:none;margin:0 0 14px;background:#FFF6EF;border:1px solid #F7D2B6;border-radius:10px;padding:10px;font-size:14px;color:#7a3d10">협회 무료 회원 가입도 함께 접수되었습니다. 회원 코드가 메일로 갑니다.</p>
+  <p style="margin:0 0 16px;color:#5b6b7c;font-size:13.5px">진단·상담은 모두 무료입니다.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="btn btn-blue" href="#match" onclick="$('okm').classList.remove('on')">한중 기업매칭도 받아 보기</a><button type="button" class="btn btn-line" onclick="$('okm').classList.remove('on')">닫기</button></div>
+</div></div>
 <div class="mcm" id="askm" onclick="if(event.target===this)closeAsk()"><div class="qcard"><button type="button" class="x" onclick="closeAsk()" aria-label="닫기">×</button>
     <h3 id="askt">상담 신청</h3><p id="askd">협회 담당자가 직접 진행하는 서비스입니다. 아래 내용을 남기시면 영업일 3일 안에 연락드립니다.</p>
     <form id="askf" onsubmit="sendAsk();return false">
@@ -449,7 +457,7 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
           <div class="fi"><label><em>*</em> 본점 주소</label><input type="text" name="addr" placeholder="예) 서울시 금천구 ○○로 00"></div>
         </div>
         <div class="fi"><label>추가 문의</label><textarea name="msg" placeholder="궁금한 점이나 상황을 자유롭게 적어 주세요."></textarea></div>
-        <label class="agree"><input type="checkbox" name="member" value="Y"><span><b style="color:var(--text)">협회 기업 회원 가입도 함께 신청합니다.</b> 회원 혜택과 회비는 상담 때 안내받습니다.</span></label>
+        <label class="agree"><input type="checkbox" name="member" value="Y"><span><b style="color:var(--text)">협회 기업 회원 가입(무료)도 함께 신청합니다.</b> 가입비·회비 없이, 회원 코드가 메일로 바로 갑니다.</span></label>
       </div>
       <div class="qs" id="qs"></div>
       <div class="err" id="err"></div>
@@ -501,13 +509,6 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
   </div>
 </div></section>
 
-<!-- TOOLS -->
-<section class="sec" id="tools"><div class="in">
-  <div class="tit"><div class="en">AI TOOLS</div><h2>회원 전용 AI 도구</h2><p>회원 코드를 입력하시면 바로 이용하실 수 있습니다. 입력한 내용은 이용자 브라우저에만 저장됩니다.<br><a href="#aiw" style="color:#E8631A;font-weight:700">새로 생긴 AI 중문 작성 — 중문 회사소개서·바이어 제안 메일을 메일로 받기 →</a></p></div>
-  <div id="tgrid"></div>
-</div></section>
-
-
 <!-- AI WRITE -->
 <section class="sec gray" id="aiw"><div class="in">
   <div class="tit"><div class="en">AI CHINESE WRITER</div><h2>AI 중문 작성 <small style="font-size:.55em;color:#E8631A">회원 무료</small></h2><p>회사 정보를 한국어로 적어 주시면 AI가 <b>중문 회사소개서</b>나 <b>중국 바이어 제안 메일</b>을 써서 몇 분 안에 이메일로 보내 드립니다. 한국어 대조본도 함께 드립니다.</p></div>
@@ -543,6 +544,13 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
   </div>
 </div></section>
 
+<!-- TOOLS -->
+<section class="sec" id="tools"><div class="in">
+  <div class="tit"><div class="en">AI TOOLS</div><h2>회원 전용 AI 도구</h2><p>회원 코드를 입력하시면 바로 이용하실 수 있습니다. 입력한 내용은 이용자 브라우저에만 저장됩니다.</p></div>
+  <div id="tgrid"></div>
+</div></section>
+
+
 <!-- PROCESS -->
 <section class="sec gray" id="process"><div class="in">
   <div class="tit"><div class="en">PROCESS</div><h2>신청부터 현지 진출까지</h2><p>AI가 빠르게 판단하고, 협회가 현장에서 확인하고 실행합니다.</p></div>
@@ -573,7 +581,7 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
 <section class="sec gray" id="faq"><div class="in">
   <div class="tit"><div class="en">FAQ</div><h2>자주 묻는 질문</h2></div>
   <div class="faq">
-    <details><summary><b>Q</b>진단 신청에 비용이 드나요?</summary><p class="a">진출 준비도 점수는 누구나 바로 확인할 수 있습니다. 추천 서비스와 로드맵이 담긴 상세 AI 진단 리포트는 회원에게 무료, 비회원에게는 유료이며 비용은 상담 때 안내드립니다. 현지 미팅·실사·인허가 등 실행 단계도 일정과 비용을 미리 안내하고 동의를 받은 뒤 진행합니다.</p></details>
+    <details><summary><b>Q</b>진단 신청에 비용이 드나요?</summary><p class="a">아니요. AI 진단, 상세 진단 리포트, 한중 기업매칭 리포트, 담당자 상담까지 모두 무료입니다. 회원 가입도 무료입니다. 중국 현지 미팅 동행·인허가 대행처럼 실제 실행이 필요할 때만, 하실지 결정하시기 전에 내용을 먼저 알려 드립니다.</p></details>
     <details><summary><b>Q</b>AI 진단서는 얼마나 믿을 수 있나요?</summary><p class="a">입력한 정보를 바탕으로 만든 1차 진단입니다. 협회 담당자가 내용을 다시 검토하고, 법률·세무·인증·상표처럼 전문 판단이 필요한 부분은 제휴 공인 전문기관을 통해 확정합니다.</p></details>
     <details><summary><b>Q</b>중소기업도 신청할 수 있나요?</summary><p class="a">네. 첫 중국 진출을 준비하는 중소·중견기업이 핵심 지원 대상입니다. 업종과 규모에 관계없이 신청할 수 있습니다.</p></details>
     <details><summary><b>Q</b>AI 도구에 입력한 정보는 어디에 저장되나요?</summary><p class="a">AI 도구에 입력한 내용은 이용자의 브라우저에만 저장되며 협회로 전송되지 않습니다. 협회에 전달되는 것은 진단 신청서를 제출했을 때뿐입니다.</p></details>
@@ -829,8 +837,8 @@ function renderReport(){const {d,A,score,G,fl,recs,no}=LAST;const C=2*Math.PI*86
   <div class="rp-sec"><h5>추천 서비스 (진행 순서)</h5><table class="rt"><thead><tr><th>순서</th><th>서비스</th><th>추천 이유</th><th>진행</th></tr></thead><tbody>
    ${recs.map((r,i)=>{const s=SV[r.id];return `<tr><td class="o">${i+1}</td><td><b>${s.t}</b><small>${s.d}</small></td><td>${r.why}</td><td>${s.tool?`<button class="tl" onclick="openTool('${s.tool}')">AI 도구 열기</button>`:`<button class="tl" onclick="openAsk('${r.id}')">상담 신청</button>`}</td></tr>`}).join("")}
   </tbody></table></div>
-  <div class="rp-sec"><h5>진행 로드맵</h5><div class="phase">${ph.map((L,i)=>`<div><b>${PHT[i][0]}</b><h6>${PHT[i][1]}</h6><p>${L.length?L.map(r=>SV[r.id].t).join(" → "):"해당 없음"}</p></div>`).join("")}</div>
-  <p style="font-size:13px;color:var(--mute);margin-top:14px">기간·비용은 업종과 제품에 따라 다르며 담당자 상담에서 확정합니다.</p></div>`:""}
+  <div class="rp-sec"><h5>진행 로드맵</h5><div class="phase">${ph.map((L,i)=>`<div><b>${PHT[i][0]}</b><h6>${PHT[i][1]}</h6><p>${L.length?L.map(r=>SV[r.id].t).join(" → "):"지금 단계에서는 필요 없음"}</p></div>`).join("")}</div>
+  <p style="font-size:13px;color:var(--mute);margin-top:14px">여기까지 진단과 담당자 상담은 모두 무료입니다.</p></div>`:""}
  </div>
  <div class="rp-ft"><p>진단서를 확인하셨다면 <b>신청 접수</b>를 눌러 주세요. 협회 담당자가 이 진단서를 바탕으로 영업일 3일 안에 연락드립니다.${d.member?" (회원 가입 동시 신청)":""}</p>
   <button class="btn btn-line" onclick="shareRes()">결과 공유</button><button class="btn btn-line" onclick="window.print()">인쇄·PDF</button><button class="btn btn-line" onclick="editApp()">답변 수정</button><button class="btn btn-blue" onclick="submitApp()">신청 접수하기</button></div>
@@ -863,9 +871,11 @@ ${recs.map((r,i)=>`${i+1}. ${SV[r.id].t} — ${r.why}`).join("\n")}
 
 [추가 문의]
 ${d.msg||"-"}`}
-async function submitApp(){const body=summary();
+function doneSubmit(){document.querySelectorAll('.rp-ft .btn-blue').forEach(x=>{x.disabled=true;x.textContent="접수 완료 ✓";x.style.background="#0E7A3B";x.style.borderColor="#0E7A3B"});
+ const m=$("okm");$("okno").textContent=LAST.no;$("okem").textContent=LAST.d.em||"";$("okmem").style.display=LAST.d.member?"block":"none";m.classList.add("on")}
+async function submitApp(){if(window.__subOK){$("okm").classList.add("on");return}const body=summary();window.__subOK=1;
  if(SUBMIT_URL){try{await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({no:LAST.no,kind:"full",src:SRC,...LAST.d,mcode:window.MCODE||"",score:LAST.score,grade:LAST.G[0],summary:body})});
-   $("sent").innerHTML=`<b>접수가 완료되었습니다.</b> 진단번호 ${LAST.no} · 담당자가 영업일 3일 안에 ${esc(LAST.d.em)}로 연락드립니다.`;$("sent").style.display="block";return}catch(e){}}
+   $("sent").innerHTML=`<b>접수가 완료되었습니다.</b> 진단번호 ${LAST.no} · 담당자가 영업일 3일 안에 ${esc(LAST.d.em)}로 연락드립니다.`;$("sent").style.display="block";doneSubmit();return}catch(e){}}
  location.href=`mailto:${RECEIVE_EMAIL}?subject=${encodeURIComponent("[KCAI 진단 신청] "+LAST.d.co+" ("+LAST.no+")")}&body=${encodeURIComponent(body)}`;
  $("sent").innerHTML=`<b>메일 앱이 열렸습니다.</b> 내용 확인 후 <b>전송</b>을 누르시면 접수가 완료됩니다. 메일 앱이 열리지 않으면 진단서를 PDF로 저장해 ${RECEIVE_EMAIL}로 보내 주세요.`;$("sent").style.display="block"}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
