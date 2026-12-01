@@ -1055,7 +1055,7 @@ async function sendJoin(){const A=$("joinf").elements,v=n=>(A[n].value||"").trim
   ok.innerHTML="<b>가입 신청이 접수되었습니다.</b><br>"+esc2(v("em"))+" 으로 4자리 회원 코드가 곧 도착합니다.<br>코드를 입력하시면 진단·매칭·AI 중문 작성 신청서에 회사 정보가 자동으로 채워집니다.<div style='margin-top:14px'><button type='button' class='btn btn-blue' onclick='closeJoin();openCode()'>회원 코드 입력하기</button></div>"}
 /* 코드 확인 결과에 프로필이 오면 저장 → 자동 입력 */
 (function(){const RF2=window.fetch;window.fetch=async function(u,o){const r=await RF2(u,o);
-  try{if(String(u).indexOf("act=code")>0){const j=await r.clone().json();if(j&&j.ok){let old=getPF()||{};if(j.co&&old.co&&j.co.replace(/\s|\(주\)|㈜/g,'')!==old.co.replace(/\s|\(주\)|㈜/g,''))old={};const p=Object.assign({},old,{co:j.co||old.co,nm:j.nm||old.nm,em:j.em||old.em,ph:j.ph||old.ph,ind:j.ind||old.ind,prod:j.prod||old.prod});setPF(p);setTimeout(applyProfile,300)}}}catch(e){}
+  try{if(String(u).indexOf("act=code")>0){const j=await r.clone().json();if(j&&j.ok){let old=getPF()||{};if(j.co&&old.co&&j.co.replace(/\s|\(주\)|㈜/g,'')!==old.co.replace(/\s|\(주\)|㈜/g,''))old={};const p=Object.assign({},old,{co:j.co||old.co,nm:j.nm||old.nm,em:j.em||old.em,ph:j.ph||old.ph,ind:(j.ind&&!/참가|신청|문의|가입/.test(j.ind)?j.ind:old.ind),prod:j.prod||old.prod});setPF(p);setTimeout(applyProfile,300)}}}catch(e){}
   return r}})();
 setTimeout(applyProfile,600);
 </script>
