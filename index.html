@@ -327,6 +327,8 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
 .mt-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 12px 40px rgba(14,42,84,.06)}
 .mt-form h3{margin:0 0 4px;font-size:19px;color:var(--navy)}.mt-form .hint{margin:0 0 18px;color:var(--sub);font-size:14px}
 #mtok{display:none;background:#EEF8F1;color:#0E7A3B;border-radius:10px;padding:16px;font-size:14.5px;margin-top:6px}
+.aw-tabs{display:flex;gap:8px;margin:0 0 16px}.aw-tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 10px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}.aw-tabs button.on{border-color:#E8631A;color:#B4480F;background:#FFF6EF}
+#awok{display:none;background:#EEF8F1;color:#0E7A3B;border-radius:10px;padding:16px;font-size:14.5px;margin-top:6px}.aw-only{display:none}
 @media(max-width:900px){.mt{grid-template-columns:1fr}.mt-form .grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -501,8 +503,44 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
 
 <!-- TOOLS -->
 <section class="sec" id="tools"><div class="in">
-  <div class="tit"><div class="en">AI TOOLS</div><h2>회원 전용 AI 도구</h2><p>회원 코드를 입력하시면 바로 이용하실 수 있습니다. 입력한 내용은 이용자 브라우저에만 저장됩니다.</p></div>
+  <div class="tit"><div class="en">AI TOOLS</div><h2>회원 전용 AI 도구</h2><p>회원 코드를 입력하시면 바로 이용하실 수 있습니다. 입력한 내용은 이용자 브라우저에만 저장됩니다.<br><a href="#aiw" style="color:#E8631A;font-weight:700">새로 생긴 AI 중문 작성 — 중문 회사소개서·바이어 제안 메일을 메일로 받기 →</a></p></div>
   <div id="tgrid"></div>
+</div></section>
+
+
+<!-- AI WRITE -->
+<section class="sec gray" id="aiw"><div class="in">
+  <div class="tit"><div class="en">AI CHINESE WRITER</div><h2>AI 중문 작성 <small style="font-size:.55em;color:#E8631A">회원 무료</small></h2><p>회사 정보를 한국어로 적어 주시면 AI가 <b>중문 회사소개서</b>나 <b>중국 바이어 제안 메일</b>을 써서 몇 분 안에 이메일로 보내 드립니다. 한국어 대조본도 함께 드립니다.</p></div>
+  <div class="mt">
+    <div class="mt-steps">
+      <div class="mt-step"><span class="n">1</span><div><h4>회원 코드 확인</h4><p>메일로 받은 4자리 회원 코드로 이용합니다. 코드가 없으시면 AI 진단을 신청하실 때 회원 가입을 함께 신청해 주세요.</p></div></div>
+      <div class="mt-step"><span class="n">2</span><div><h4>한국어로 입력</h4><p>제품·기술과 강점을 사실대로 적어 주세요. AI는 적어 주신 내용만 사용하고, 없는 내용은 【 】 빈칸으로 남깁니다.</p></div></div>
+      <div class="mt-step"><span class="n">3</span><div><h4>몇 분 안에 메일로</h4><p>중문 원고와 한국어 대조본을 이메일로 보내 드립니다. (AI 초안 · 하루 3회까지)</p></div></div>
+      <div class="mt-note">AI 초안은 실제 사용 전 꼭 확인해 주세요. 원어민 감수·디자인 소개서·현지 바이어 발송이 필요하시면 <b>협회가 이어서 도와드립니다.</b></div>
+    </div>
+    <div class="mt-form">
+      <div class="aw-tabs"><button type="button" class="on" data-t="brochure" onclick="awTab('brochure')">중문 회사소개서</button><button type="button" data-t="email" onclick="awTab('email')">중국 바이어 제안 메일</button></div>
+      <form id="awf" onsubmit="sendAW();return false">
+        <div class="grid2">
+          <div class="fi"><label><em>*</em> 기업명</label><input type="text" name="co" autocomplete="organization"></div>
+          <div class="fi"><label><em>*</em> 담당자 성함</label><input type="text" name="nm" autocomplete="name"></div>
+          <div class="fi"><label><em>*</em> 이메일 <small>(결과 받을 주소)</small></label><input type="email" name="em" placeholder="name@company.com" autocomplete="email"></div>
+          <div class="fi"><label>업종</label><input type="text" name="ind" placeholder="예) 의료기기, 건강기능식품"></div>
+        </div>
+        <div class="fi"><label><em>*</em> 주요 제품·기술</label><textarea name="prod" rows="3" placeholder="예) 생분해성 스킨스테이플러 — 수술 후 봉합용, 체내 흡수"></textarea></div>
+        <div class="fi"><label>강점·실적 <small>(인증·특허·수출국·설립연도 등 사실만)</small></label><textarea name="str" rows="3" placeholder="예) 2021년 설립, 식약처 2등급 허가, 특허 3건, 베트남 수출"></textarea></div>
+        <div class="fi aw-b"><label>중국에서 찾는 파트너·목적</label><input type="text" name="goal" placeholder="예) 의료기기 유통사, 현지 생산 파트너"></div>
+        <div class="grid2 aw-only aw-e">
+          <div class="fi"><label>받는 상대</label><input type="text" name="target" placeholder="예) 중국 의료기기 유통사"></div>
+          <div class="fi"><label>제안 내용</label><input type="text" name="offer" placeholder="예) 샘플 제공, 대리점 계약 논의"></div>
+        </div>
+        <label class="agree"><input type="checkbox" name="ag" value="Y"><span>입력한 정보를 AI 작성과 협회 상담에 이용하는 데 동의합니다. (제3자 미제공) <em style="color:var(--blue);font-style:normal">*</em></span></label>
+        <div class="err" id="awerr"></div>
+        <button type="submit" class="btn btn-blue" id="awbtn" style="width:100%;background:#E8631A;border-color:#E8631A">AI로 작성해 메일로 받기</button>
+      </form>
+      <div id="awok"></div>
+    </div>
+  </div>
 </div></section>
 
 <!-- PROCESS -->
@@ -673,6 +711,23 @@ async function sendMatch(){const A=$("mtf").elements,v=n=>(A[n].value||"").trim(
   $("mtf").style.display="none";$("mtok").innerHTML=`<b>신청이 접수되었습니다.</b><br>접수번호 ${no}<br>매칭 리포트(PDF)를 <b>몇 분 안에</b> ${esc(v("em"))}로 보내 드립니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.<br>협회 담당자가 영업일 3일 안에 ${esc(v("ph"))}로 전화드립니다.`;$("mtok").style.display="block"}
  catch(e){$("mterr").textContent="지금 접수할 수 없습니다. kcstsa@nate.com으로 메일 주시면 바로 연락드립니다.";$("mterr").style.display="block"}
  finally{$("mtbtn").disabled=false}}
+
+let AWT="brochure";
+function awTab(t){AWT=t;document.querySelectorAll(".aw-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll(".aw-e").forEach(x=>x.style.display=t==="email"?"grid":"none");document.querySelectorAll(".aw-b").forEach(x=>x.style.display=t==="email"?"none":"block");$("awok").style.display="none";$("awf").style.display="block"}
+async function sendAW(){const A=$("awf").elements,v=n=>(A[n].value||"").trim().replace(/\s*\n\s*/g," / "),miss=[];
+ if(!window.MCODE){needCode("AI 중문 작성은 회원 전용입니다. 메일로 받은 4자리 회원 코드를 입력해 주세요.");return}
+ if(!v("co"))miss.push("기업명");if(!v("nm"))miss.push("담당자");if(!/^\S+@\S+\.\S+$/.test(v("em")))miss.push("이메일");if(!v("prod"))miss.push("주요 제품·기술");if(!A.ag.checked)miss.push("동의");
+ if(miss.length){$("awerr").textContent="입력이 필요합니다: "+miss.join(", ");$("awerr").style.display="block";return}
+ const today=new Date().toISOString().slice(0,10);let cnt={};try{cnt=JSON.parse(localStorage.getItem("kcai_aw")||"{}")}catch(e){}
+ if(cnt.d!==today)cnt={d:today,n:0};if(cnt.n>=3){$("awerr").textContent="AI 중문 작성은 하루 3회까지 이용하실 수 있습니다. 내일 다시 이용해 주세요.";$("awerr").style.display="block";return}
+ $("awerr").style.display="none";$("awbtn").disabled=true;
+ const kind=AWT==="email"?"중국 바이어 제안 메일":"회사소개서",no="AIW-"+today.slice(2).replace(/-/g,"")+"-"+String(Math.floor(Math.random()*9000)+1000);
+ const msg=`작성 종류: ${kind}\n업종: ${v("ind")}\n주요 제품·기술: ${v("prod")}\n강점·실적: ${v("str")}\n중국에서 찾는 파트너·목적: ${v("goal")}\n받는 상대: ${v("target")}\n제안 내용: ${v("offer")}`;
+ try{await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({no,kind:"consult",service:"AI 중문 "+kind,src:SRC,co:v("co"),nm:v("nm"),ph:"",em:v("em"),msg,mcode:window.MCODE||"",summary:`[AI 중문 작성 신청] ${no}\n기업명: ${v("co")}\n담당자: ${v("nm")}\n이메일: ${v("em")}\n${msg}\n회원 코드: ${window.MCODE||""}\n유입 경로: ${SRC||"직접 방문"}`})});
+  cnt.n++;try{localStorage.setItem("kcai_aw",JSON.stringify(cnt))}catch(e){}
+  $("awf").style.display="none";$("awok").innerHTML=`<b>요청이 접수되었습니다.</b><br>접수번호 ${no}<br>AI가 작성한 ${kind === "회사소개서" ? "중문 회사소개서" : "중국 바이어 제안 메일"}(한국어 대조본 포함)를 <b>몇 분 안에</b> ${esc(v("em"))}로 보내 드립니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.<br><a href="#aiw" onclick="awTab(AWT);return false" style="color:inherit">다른 내용으로 한 번 더 작성하기</a>`;$("awok").style.display="block"}
+ catch(e){$("awerr").textContent="지금 접수할 수 없습니다. kcstsa@nate.com으로 메일 주시면 바로 도와드립니다.";$("awerr").style.display="block"}
+ finally{$("awbtn").disabled=false}}
 async function sendAsk(){const A=$("askf").elements,v=n=>(A[n].value||"").trim(),miss=[];if(!v("aco"))miss.push("기업명");if(!v("anm"))miss.push("담당자");if(!v("aph"))miss.push("연락처");if(!/^\S+@\S+\.\S+$/.test(v("aem")))miss.push("이메일");if(!A.aag.checked)miss.push("개인정보 동의");
  if(miss.length){$("askerr").textContent="입력이 필요합니다: "+miss.join(", ");$("askerr").style.display="block";return}
  const svc=(SV[ASKID]||{t:"상담"}).t,no="ASK-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(Math.floor(Math.random()*9000)+1000);$("askbtn").disabled=true;
