@@ -460,17 +460,17 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
 
 <!-- MATCH -->
 <section class="sec" id="match"><div class="in">
-  <div class="tit"><div class="en">KOREA–CHINA MATCHING</div><h2>한중 기업매칭</h2><p>협회가 직접 진행합니다. 신청하시면 담당자가 전화로 상담하고, 귀사에 맞는 중국 파트너를 담은 매칭 리포트(PDF)를 보내 드립니다.</p></div>
+  <div class="tit"><div class="en">KOREA–CHINA MATCHING</div><h2>한중 기업매칭</h2><p>협회가 직접 진행합니다. 신청하시면 담당자가 전화로 상담하고, 중국 전역에서 귀사에 맞는 파트너를 골라 담은 매칭 리포트(PDF)를 신청하신 이메일로 보내 드립니다.</p></div>
   <div class="mt">
     <div class="mt-steps">
       <div class="mt-step"><span class="n">1</span><div><h4>매칭 신청</h4><p>오른쪽 신청서에 주력 제품과 원하는 중국 파트너를 적어 주세요.</p></div></div>
       <div class="mt-step"><span class="n">2</span><div><h4>전화 상담</h4><p>협회 담당자가 영업일 3일 안에 전화로 제품·조건을 자세히 여쭙니다.</p></div></div>
-      <div class="mt-step"><span class="n">3</span><div><h4>매칭 리포트(PDF)</h4><p>협회 한중 기업 DB에서 귀사에 맞는 중국 기업·투자기관 10곳을 추천 이유와 함께 보내 드립니다.</p></div></div>
-      <div class="mt-step"><span class="n">4</span><div><h4>협회가 직접 연결</h4><p>관심 기업을 알려 주시면 협회가 중국 측 의향을 확인하고, 화상 미팅 또는 산둥성 현지 방문을 주선합니다.</p></div></div>
-      <div class="mt-note">중국 기업과의 연락·미팅 주선은 <b>협회가 직접</b> 진행합니다. 산둥성(지난·칭다오·웨이팡·옌타이·웨이하이)을 거점으로 중국 전역의 기업과 연결해 드립니다.</div>
+      <div class="mt-step"><span class="n">3</span><div><h4>매칭 리포트(PDF)</h4><p>중국 전역의 기업·투자기관 가운데 귀사에 맞는 10곳을 추천 이유와 함께 신청하신 이메일로 보내 드립니다. (기업당 1회)</p></div></div>
+      <div class="mt-step"><span class="n">4</span><div><h4>협회가 직접 연결</h4><p>관심 기업을 알려 주시면 협회가 중국 측 의향을 확인하고, 중국 현지 미팅을 주선해 함께 갑니다.</p></div></div>
+      <div class="mt-note">중국 기업과의 연락·미팅 주선은 <b>협회가 직접</b> 진행합니다. 베이징·상하이·광둥·장쑤·저장·산둥 등 <b>중국 전역</b>의 기업·투자기관과 연결해 드립니다.</div>
     </div>
     <div class="mt-form">
-      <h3>한중 기업매칭 신청</h3><p class="hint">신청은 무료입니다. 상담 후 맞춤 안내를 드립니다.</p>
+      <h3>한중 기업매칭 신청</h3><p class="hint">신청은 무료이며, <b>한 기업(이메일)당 1회</b> 신청하실 수 있습니다. 매칭 리포트(PDF)는 입력하신 이메일로 보내 드립니다.</p>
       <form id="mtf" onsubmit="sendMatch();return false">
         <div class="grid2">
           <div class="fi"><label><em>*</em> 기업명</label><input type="text" name="co" autocomplete="organization"></div>
@@ -486,7 +486,7 @@ footer{background:var(--ink);color:#8796AD;font-size:13.5px;padding:46px 0 34px}
           <label><input type="checkbox" name="want" value="기술·공동개발"><span>기술·공동개발</span></label>
         </div></div>
         <div class="grid2">
-          <div class="fi"><label>희망 지역</label><select name="reg"><option>상관없음</option><option>산둥성</option><option>상하이</option><option>베이징</option><option>광둥성(선전·광저우)</option><option>장쑤성</option><option>저장성</option><option>기타</option></select></div>
+          <div class="fi"><label>희망 지역</label><select name="reg"><option>중국 전역(상관없음)</option><option>베이징</option><option>상하이</option><option>광둥성(선전·광저우)</option><option>장쑤성</option><option>저장성</option><option>산둥성</option><option>쓰촨·충칭</option><option>기타</option></select></div>
           <div class="fi"><label>통화 가능한 시간</label><select name="tm"><option>언제든 가능</option><option>오전(9~12시)</option><option>오후(1~6시)</option></select></div>
         </div>
         <label class="agree"><input type="checkbox" name="ag" value="Y"><span>개인정보·기업정보 수집 및 이용에 동의합니다. (매칭 상담 목적, 제3자 미제공) <em style="color:var(--blue);font-style:normal">*</em></span></label>
@@ -665,10 +665,12 @@ function openAsk(id){ASKID=id;const s=SV[id]||{t:"상담"};$("askt").textContent
 function closeAsk(){$("askm").classList.remove("on")}
 async function sendMatch(){const A=$("mtf").elements,v=n=>(A[n].value||"").trim(),miss=[];if(!v("co"))miss.push("기업명");if(!v("nm"))miss.push("담당자");if(!v("ph"))miss.push("연락처");if(!/^\S+@\S+\.\S+$/.test(v("em")))miss.push("이메일");if(!v("prod"))miss.push("주력 제품·기술");if(!A.ag.checked)miss.push("개인정보 동의");
  if(miss.length){$("mterr").textContent="입력이 필요합니다: "+miss.join(", ");$("mterr").style.display="block";return}
- $("mterr").style.display="none";const want=[...A.want].filter(x=>x.checked).map(x=>x.value).join(", ")||"미선택",no="MATCH-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(Math.floor(Math.random()*9000)+1000),optin=A.ag2.checked?"동의":"미동의";$("mtbtn").disabled=true;
+ $("mterr").style.display="none";const ekey=v("em").toLowerCase(),coKey=v("co").replace(/\s|\(주\)|㈜|주식회사/g,"");let done={};try{done=JSON.parse(localStorage.getItem("kcai_match_done")||"{}")}catch(e){}
+ const prev=done["e:"+ekey]||done["c:"+coKey];if(prev){$("mterr").innerHTML=`이미 한중 기업매칭을 신청하셨습니다 (접수번호 ${esc(prev)}). 매칭 리포트는 기업당 1회, 신청하신 이메일로 보내 드립니다. 내용을 바꾸시려면 kcstsa@nate.com으로 알려 주세요.`;$("mterr").style.display="block";return}const want=[...A.want].filter(x=>x.checked).map(x=>x.value).join(", ")||"미선택",no="MATCH-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(Math.floor(Math.random()*9000)+1000),optin=A.ag2.checked?"동의":"미동의";$("mtbtn").disabled=true;
  const msg=`주력 제품·기술: ${v("prod")}\n원하는 중국 파트너: ${want}\n희망 지역: ${v("reg")}\n통화 가능 시간: ${v("tm")}\n안내 메일 수신: ${optin}`;
  try{await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({no,kind:"consult",service:"한중 기업매칭",src:SRC,co:v("co"),nm:v("nm"),ph:v("ph"),em:v("em"),msg,optin,mcode:window.MCODE||"",summary:`[한중 기업매칭 신청] ${no}\n기업명: ${v("co")}\n담당자: ${v("nm")}\n연락처: ${v("ph")}\n이메일: ${v("em")}\n${msg}\n유입 경로: ${SRC||"직접 방문"}`})});
-  $("mtf").style.display="none";$("mtok").innerHTML=`<b>신청이 접수되었습니다.</b><br>접수번호 ${no}<br>협회 담당자가 영업일 3일 안에 ${esc(v("ph"))}로 전화드립니다.`;$("mtok").style.display="block"}
+  try{done["e:"+ekey]=no;done["c:"+coKey]=no;localStorage.setItem("kcai_match_done",JSON.stringify(done))}catch(e){}
+  $("mtf").style.display="none";$("mtok").innerHTML=`<b>신청이 접수되었습니다.</b><br>접수번호 ${no}<br>협회 담당자가 영업일 3일 안에 ${esc(v("ph"))}로 전화드리고, 매칭 리포트(PDF)는 ${esc(v("em"))}로 보내 드립니다.`;$("mtok").style.display="block"}
  catch(e){$("mterr").textContent="지금 접수할 수 없습니다. kcstsa@nate.com으로 메일 주시면 바로 연락드립니다.";$("mterr").style.display="block"}
  finally{$("mtbtn").disabled=false}}
 async function sendAsk(){const A=$("askf").elements,v=n=>(A[n].value||"").trim(),miss=[];if(!v("aco"))miss.push("기업명");if(!v("anm"))miss.push("담당자");if(!v("aph"))miss.push("연락처");if(!/^\S+@\S+\.\S+$/.test(v("aem")))miss.push("이메일");if(!A.aag.checked)miss.push("개인정보 동의");
