@@ -1361,7 +1361,7 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
     if(w.indexOf("aiw")>=0){var noA="AIW-"+S.ymd+"-"+rnd(),msgA="작성 종류: 회사소개서\n업종: "+ind+"\n주요 제품·기술: "+prod+"\n강점·실적: \n중국에서 찾는 파트너·목적: \n받는 상대: \n제안 내용: ";
       jobs.push({k:"aiw",no:noA,body:{no:noA,kind:"consult",service:"AI 중문 회사소개서",src:src,co:co,nm:nm,ph:"",em:em,msg:msgA,mcode:window.MCODE||"",summary:"[AI 중문 작성 신청] "+noA+"\n기업명: "+co+"\n담당자: "+nm+"\n이메일: "+em+"\n"+msgA+"\n회원 코드: "+(window.MCODE||"")+"\n유입 경로: kcai.my 1분 통합 신청"+(src?" · "+src:"")}})}
     if(w.indexOf("local")>=0){var noL="ASK-"+S.ymd+"-"+rnd(),svcL=lcs.map(function(x){return LCN[x]}).join("·");
-      jobs.push({k:"local",no:noL,body:{no:noL,kind:"consult",service:svcL,src:src,co:co,nm:nm,ph:ph,em:em,msg:"필요한 도움: "+svcL+"\n업종: "+ind+"\n주력 제품: "+(prod||"-"),mcode:window.MCODE||"",summary:"[상담 신청] "+svcL+" · "+noL+"\n"+base}})}
+      jobs.push({k:"local",no:noL,body:{no:noL,kind:"consult",service:svcL,src:src,co:co,nm:nm,ph:ph,em:em,ind:ind,prod:prod,msg:"필요한 도움: "+svcL+"\n업종: "+ind+"\n주력 제품: "+(prod||"-"),mcode:window.MCODE||"",summary:"[상담 신청] "+svcL+" · "+noL+"\n"+base}})}
     var ok=[];
     /* 회원 가입을 먼저 접수하고, 나머지는 한꺼번에 보내 기다리는 시간을 줄입니다 */
     if(jobs.length&&jobs[0].k==="join"){if(await post(jobs[0].body))ok.push(jobs[0]);jobs=jobs.slice(1)}
@@ -1466,7 +1466,7 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
       done="AI가 쓴 중문 "+(t==="회사소개서"?"회사소개서":"제안 메일")+"(한국어 대조본 포함)를 몇 분 안에 <b>"+e2(p.em)+"</b>로 보내 드립니다.";
     }else{
       var svc=lcs.map(function(x){return LCN[x]}).join("·");no="ASK-"+d+"-"+rnd();
-      body={no:no,kind:"consult",service:svc,src:src,co:p.co,nm:p.nm,ph:p.ph,em:p.em,msg:"필요한 도움: "+svc+"\n업종: "+(p.ind||"-")+"\n주력 제품: "+(p.prod||"-")+"\n남기신 말씀: "+((f.elements.msg&&f.elements.msg.value)||"-"),mcode:mc,summary:"[상담 신청] "+svc+" · "+no+"\n기업명: "+p.co+"\n담당자: "+p.nm+"\n연락처: "+p.ph+"\n이메일: "+p.em+"\n남기신 말씀: "+((f.elements.msg&&f.elements.msg.value)||"-")+"\n유입 경로: kcai.my 회원 바로 신청"+(src?" · "+src:"")+(mc?"\n회원 코드: "+mc:"")};
+      body={no:no,kind:"consult",service:svc,src:src,co:p.co,nm:p.nm,ph:p.ph,em:p.em,ind:p.ind||"",prod:p.prod||"",msg:"필요한 도움: "+svc+"\n업종: "+(p.ind||"-")+"\n주력 제품: "+(p.prod||"-")+"\n남기신 말씀: "+((f.elements.msg&&f.elements.msg.value)||"-"),mcode:mc,summary:"[상담 신청] "+svc+" · "+no+"\n기업명: "+p.co+"\n담당자: "+p.nm+"\n연락처: "+p.ph+"\n이메일: "+p.em+"\n남기신 말씀: "+((f.elements.msg&&f.elements.msg.value)||"-")+"\n유입 경로: kcai.my 회원 바로 신청"+(src?" · "+src:"")+(mc?"\n회원 코드: "+mc:"")};
       done="협회 담당자가 영업일 3일 안에 <b>"+e2(p.ph||p.em)+"</b>로 연락드립니다.";
     }
     var b=$$("qkbtn");b.disabled=true;b.textContent="접수 중입니다…";
