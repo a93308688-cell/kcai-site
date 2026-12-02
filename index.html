@@ -1519,6 +1519,24 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(kcPrefillDiag,800)});else setTimeout(kcPrefillDiag,800);
 })();
 </script>
+<style id="v8css">
+.util .mb-out{display:none;margin-left:6px;background:transparent;border:1px solid #2B3A52;color:#C9D3E2;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
+.util .mb-out:hover{border-color:#E8631A;color:#fff}
+</style>
+<script id="v8js">
+/* ===== V8 — 회원 로그아웃: 이 기기에 저장된 회원 코드·회사 정보 지우기 ===== */
+(function(){
+  var b=document.getElementById("mbadge");if(!b)return;
+  var o=document.createElement("button");o.type="button";o.className="mb-out";o.textContent="로그아웃";
+  o.onclick=function(){if(!confirm("이 기기에서 로그아웃할까요?\n저장된 회원 코드와 회사 정보가 지워집니다."))return;
+    ["kcai_mcode","kcai_mco","kcai_pf"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+    window.MCODE="";location.href=location.pathname};
+  b.parentNode.insertBefore(o,b.nextSibling);
+  function sync(){o.style.display=(b.style.display!=="none"&&b.textContent)?"inline-block":"none"}
+  if(typeof window.showBadge==="function"){var SB=window.showBadge;window.showBadge=function(){var r=SB.apply(this,arguments);sync();return r}}
+  sync();setTimeout(sync,1500);
+})();
+</script>
 
 </body>
 </html>
