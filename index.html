@@ -1343,7 +1343,7 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
     if(!f.elements.ag.checked)miss.push("개인정보 동의");
     if(miss.length){er.textContent="확인해 주세요: "+miss.join(", ");er.style.display="block";return}
     er.style.display="none";
-    var btn=$$("jnbtn");btn.disabled=true;btn.textContent="접수 중입니다…";
+    var btn=$$("jnbtn");btn.disabled=true;btn.textContent="접수 중입니다… 잠시만 기다려 주세요 (10초 안팎)";
     var src=(typeof SRC!=="undefined"&&SRC)?SRC:"",S=stamp(),co=v("co"),nm=v("nm"),ph=v("ph"),em=v("em"),ind=v("ind"),prod=v("prod");
     var withTxt=w.map(function(x){return LBL[x]}).join(", ");
     var base="기업명: "+co+"\n담당자: "+nm+"\n휴대폰: "+ph+"\n이메일: "+em+"\n업종: "+ind+"\n주력 제품: "+(prod||"-")+"\n함께 신청: "+withTxt+"\n접수 경로: kcai.my 1분 통합 신청"+(src?" · "+src:"");
