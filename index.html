@@ -1363,9 +1363,11 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
     if(w.indexOf("local")>=0){var noL="ASK-"+S.ymd+"-"+rnd(),svcL=lcs.map(function(x){return LCN[x]}).join("·");
       jobs.push({k:"local",no:noL,body:{no:noL,kind:"consult",service:svcL,src:src,co:co,nm:nm,ph:ph,em:em,msg:"필요한 도움: "+svcL+"\n업종: "+ind+"\n주력 제품: "+(prod||"-"),mcode:window.MCODE||"",summary:"[상담 신청] "+svcL+" · "+noL+"\n"+base}})}
     var ok=[];
-    for(var i=0;i<jobs.length;i++){if(await post(jobs[i].body))ok.push(jobs[i]);if(i<jobs.length-1)await new Promise(function(r){setTimeout(r,700)})}
+    /* 회원 가입을 먼저 접수하고, 나머지는 한꺼번에 보내 기다리는 시간을 줄입니다 */
+    if(jobs.length&&jobs[0].k==="join"){if(await post(jobs[0].body))ok.push(jobs[0]);jobs=jobs.slice(1)}
+    var rs=await Promise.all(jobs.map(function(j){return post(j.body)}));rs.forEach(function(r,i){if(r)ok.push(jobs[i])});
     btn.disabled=false;btn.textContent="한 번에 신청하기";
-    if(!ok.length&&jobs.length){er.innerHTML="지금 접수가 되지 않습니다. 잠시 뒤 다시 눌러 주시거나 kcstsa@nate.com 으로 기업명·연락처를 보내 주세요.";er.style.display="block";return}
+    if(!ok.length&&!skipped){er.innerHTML="지금 접수가 되지 않습니다. 잠시 뒤 다시 눌러 주시거나 kcstsa@nate.com 으로 기업명·연락처를 보내 주세요.";er.style.display="block";return}
     ok.forEach(function(j){if(j.k==="match")kcMatchAdd(em,co,j.no)});
     try{localStorage.setItem("kcai_pf",JSON.stringify({co:co,nm:nm,em:em,ph:ph,ind:ind,prod:prod,ag:1}))}catch(e){}
     try{if(typeof gtag==="function")gtag("event","sign_up",{method:"kcai_one_step",items:w.join("|")})}catch(e){}
