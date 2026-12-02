@@ -1377,7 +1377,7 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
       '<ul>'+ok.map(function(j){return '<li><b>'+LBL[j.k]+'</b><span>'+e2(j.no)+'</span></li>'}).join("")+'</ul>'+
       (skipped?'<p style="color:#7a3d10">'+skipped+'</p>':'')+
       '<p>접수 확인 메일과 <b>4자리 회원 코드</b>가 <b>'+e2(em)+'</b>로 곧 도착합니다'+(ok.some(function(j){return j.k==="match"||j.k==="aiw"})?', 매칭 리포트·중문 소개서는 몇 분 안에 같은 주소로 갑니다':'')+'. 협회 담당자가 영업일 3일 안에 연락드립니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-blue" onclick="openCode()">회원 코드 입력하기</button><a class="btn btn-line" href="#services">회원 서비스 보기</a></div>';
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-blue" onclick="openSheet(\'apply\')">AI 진단도 받기 · 클릭 7번</button><button type="button" class="btn btn-line" onclick="openCode()">회원 코드 입력하기</button><a class="btn btn-line" href="#services">회원 서비스 보기</a></div>';
     box.scrollIntoView({behavior:"smooth",block:"start"});
   };
   function init(){
@@ -1480,6 +1480,43 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
   var OS=window.openSheet,OA=window.openAsk;
   window.openSheet=function(k){if((k==="match"||k==="aiw")&&known()){qkOpen(k);return}return OS.apply(this,arguments)};
   window.openAsk=function(id){if(known()&&LCN[id]){qkOpen("local",id);return}return OA.apply(this,arguments)};
+})();
+</script>
+<script id="v7js">
+/* ===== V7 — AI 진단 간소화: 이미 아는 정보는 다시 묻지 않고, 클릭만으로 진단 =====
+ * - 회사명·이메일·제품·담당자·연락처는 1분 신청(또는 회원 코드) 정보로 자동 입력하고 칸을 숨김
+ * - 3단계(대표자·직책·주소)는 선택 항목으로 바꾸고, 담당자·연락처를 알면 3단계를 건너뜀
+ */
+(function(){
+  var MAPIND={"식품·건기식":"식품·건강기능식품","IT·소프트웨어·AI":"IT·AI·소프트웨어","농림수산":"해양바이오·수산","기계·장비·로봇":"제조·장비·부품","금속·철강·부품":"제조·장비·부품","반도체·전자·통신":"제조·장비·부품","화학·소재·플라스틱":"소재·화학"};
+  function pf(){try{return JSON.parse(localStorage.getItem("kcai_pf")||"null")||{}}catch(e){return {}}}
+  function known(){var p=pf();return !!(p.co&&p.em)}
+  function wrap(el){return el&&el.closest(".fi")}
+  window.kcPrefillDiag=function(){
+    var p=pf(),W=document.getElementById("wf");if(!W||!p.co)return;
+    [["co","co"],["em","em"],["prod","prod"],["nm","nm"],["ph","ph"]].forEach(function(x){var el=W.elements[x[0]];if(el&&!el.value&&p[x[1]])el.value=p[x[1]];if(el&&el.value){var w=wrap(el);if(w)w.classList.add("pf-hide")}});
+    W.querySelectorAll(".grid2").forEach(function(g){if([].every.call(g.children,function(c){return c.classList.contains("pf-hide")}))g.classList.add("pf-hide")});
+    var ind=MAPIND[p.ind]||p.ind,r=ind&&W.querySelector('input[name=ind][value="'+ind+'"]');if(r&&!W.querySelector('input[name=ind]:checked')){r.checked=true;r.dispatchEvent(new Event("change"))}
+    if(p.ag){var a=W.querySelector("input[name=agree]");if(a){a.checked=true;var l=a.closest("label");if(l)l.classList.add("pf-hide")}}
+    var m=W.querySelector("input[name=member]");if(m&&p.ag){m.checked=true}
+    var h=document.querySelector('#wz .pg[data-p="1"] .hint');if(h&&!h.dataset.v7){h.dataset.v7=1;h.innerHTML="회사 정보는 이미 받았습니다. <b>아래 질문에 클릭만</b> 하시면 점수가 바로 나옵니다."}
+    var s3=document.querySelectorAll("#wsteps li")[2];if(s3)s3.querySelector("small").textContent="선택 · 건너뛰어도 됩니다";
+  };
+  /* 3단계 필수 항목을 담당자·연락처만으로 줄임 */
+  var OC=window.check;
+  window.check=function(p){
+    if(p===3){var miss=[];if(!txt("nm"))miss.push("담당자");if(!txt("ph"))miss.push("연락처");
+      if(miss.length){$("err").textContent="입력이 필요합니다: "+miss.join(", ");$("err").style.display="block";return false}return true}
+    return OC(p)};
+  /* 2단계에서 담당자·연락처를 이미 알면 3단계를 건너뛰고 바로 진단서 */
+  $("next").onclick=function(){if(!check(P))return;if(P===1){quick();return}
+    if(P===2&&txt("nm")&&txt("ph")){diagnose();return}
+    if(P<3){show(P+1);$("wz").scrollIntoView({behavior:"smooth",block:"start"})}else diagnose()};
+  /* 1분 신청을 마친 기업은 상세 리포트를 바로 열람 */
+  if(typeof window.renderReport==="function"){var RR=window.renderReport;window.renderReport=function(){var had=window.MCODE;if(!had&&pf().ag)window.MCODE=" ";try{return RR.apply(this,arguments)}finally{if(!had)window.MCODE=had}}}
+  /* 진단 창을 열 때마다 자동 입력 */
+  var OS=window.openSheet;window.openSheet=function(k){var r=OS.apply(this,arguments);if(k==="apply")setTimeout(kcPrefillDiag,50);return r};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(kcPrefillDiag,800)});else setTimeout(kcPrefillDiag,800);
 })();
 </script>
 
