@@ -626,13 +626,13 @@ body.nos{overflow:hidden}
   <div class="mt">
     <div class="mt-steps">
       <div class="mt-step"><span class="n">1</span><div><h4>매칭 신청</h4><p>오른쪽 신청서에 주력 제품과 원하는 중국 파트너를 적어 주세요.</p></div></div>
-      <div class="mt-step"><span class="n">2</span><div><h4>매칭 리포트(PDF) — 몇 분 안에</h4><p>신청 후 몇 분 안에 중국 전역의 기업 가운데 귀사에 맞는 10곳을 추천 이유와 함께 신청하신 이메일로 보내 드립니다. (기업당 1회)</p></div></div>
+      <div class="mt-step"><span class="n">2</span><div><h4>매칭 리포트(PDF) — 몇 분 안에</h4><p>신청 후 몇 분 안에 중국 전역의 기업 가운데 귀사에 맞는 10곳을 추천 이유와 함께 신청하신 이메일로 보내 드립니다. (기업당 5회까지)</p></div></div>
       <div class="mt-step"><span class="n">3</span><div><h4>전화 상담</h4><p>협회 담당자가 영업일 3일 안에 전화로 리포트 내용과 제품·조건을 자세히 여쭙니다.</p></div></div>
       <div class="mt-step"><span class="n">4</span><div><h4>협회가 직접 연결</h4><p>관심 기업을 알려 주시면 협회가 중국 측 의향을 확인하고, 중국 현지 미팅을 주선해 함께 갑니다.</p></div></div>
       <div class="mt-note">중국 기업과의 연락·미팅 주선은 <b>협회가 직접</b> 진행합니다. 베이징·상하이·광둥·장쑤·저장·산둥 등 <b>중국 전역</b>의 기업·투자기관과 연결해 드립니다.</div>
     </div>
     <div class="mt-form">
-      <h3>한중 기업매칭 신청</h3><p class="hint">신청은 무료이며, <b>한 기업(이메일)당 1회</b> 신청하실 수 있습니다. 매칭 리포트(PDF)는 신청 후 <b>몇 분 안에</b> 입력하신 이메일로 보내 드립니다.</p>
+      <h3>한중 기업매칭 신청</h3><p class="hint">신청은 무료이며, <b>한 기업(이메일)당 5회까지</b> 신청하실 수 있습니다. 매칭 리포트(PDF)는 신청 후 <b>몇 분 안에</b> 입력하신 이메일로 보내 드립니다.</p>
       <div class="pfcard" data-for="mtf"><span></span><button type="button" onclick="editProfile(this)">수정</button></div><form id="mtf" onsubmit="sendMatch();return false">
         <div class="grid2">
           <div class="fi"><label><em>*</em> 기업명</label><input type="text" name="co" autocomplete="organization"></div>
@@ -881,10 +881,10 @@ function closeAsk(){$("askm").classList.remove("on")}
 async function sendMatch(){const A=$("mtf").elements,v=n=>(A[n].value||"").trim(),miss=[];if(!v("co"))miss.push("기업명");if(!v("nm"))miss.push("담당자");if(!v("ph"))miss.push("연락처");if(!/^\S+@\S+\.\S+$/.test(v("em")))miss.push("이메일");if(!v("ind"))miss.push("업종");if(!v("prod"))miss.push("주력 제품·기술");if(!A.ag.checked)miss.push("개인정보 동의");
  if(miss.length){$("mterr").textContent="입력이 필요합니다: "+miss.join(", ");$("mterr").style.display="block";return}
  $("mterr").style.display="none";const ekey=v("em").toLowerCase(),coKey=v("co").replace(/\s|\(주\)|㈜|주식회사/g,"");let done={};try{done=JSON.parse(localStorage.getItem("kcai_match_done")||"{}")}catch(e){}
- const prev=done["e:"+ekey]||done["c:"+coKey];if(prev){$("mterr").innerHTML=`이미 한중 기업매칭을 신청하셨습니다 (접수번호 ${esc(prev)}). 매칭 리포트는 기업당 1회, 신청하신 이메일로 보내 드립니다. 내용을 바꾸시려면 kcstsa@nate.com으로 알려 주세요.`;$("mterr").style.display="block";return}const want=[...A.want].filter(x=>x.checked).map(x=>x.value).join(", ")||"미선택",no="MATCH-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(Math.floor(Math.random()*9000)+1000),optin=A.ag2.checked?"동의":"미동의";$("mtbtn").disabled=true;
+ const prev=kcMatchCount(v("em"),v("co"))>=KC_MATCH_MAX;if(prev){$("mterr").innerHTML=`매칭 리포트는 기업당 ${KC_MATCH_MAX}회까지 받으실 수 있으며, 이미 모두 신청하셨습니다. 내용을 바꾸시려면 kcstsa@nate.com으로 알려 주세요.`;$("mterr").style.display="block";return}const want=[...A.want].filter(x=>x.checked).map(x=>x.value).join(", ")||"미선택",no="MATCH-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(Math.floor(Math.random()*9000)+1000),optin=A.ag2.checked?"동의":"미동의";$("mtbtn").disabled=true;
  const msg=`업종: ${v("ind")}\n주력 제품·기술: ${v("prod")}\n원하는 중국 파트너: ${want}\n희망 지역: ${v("reg")}\n통화 가능 시간: ${v("tm")}\n안내 메일 수신: ${optin}`;
  try{await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({no,kind:"consult",service:"한중 기업매칭",src:SRC,co:v("co"),nm:v("nm"),ph:v("ph"),em:v("em"),ind:v("ind"),prod:v("prod"),msg,optin,mcode:window.MCODE||"",summary:`[한중 기업매칭 신청] ${no}\n기업명: ${v("co")}\n담당자: ${v("nm")}\n연락처: ${v("ph")}\n이메일: ${v("em")}\n${msg}\n유입 경로: ${SRC||"직접 방문"}`})});
-  try{done["e:"+ekey]=no;done["c:"+coKey]=no;localStorage.setItem("kcai_match_done",JSON.stringify(done))}catch(e){}
+  try{kcMatchAdd(v("em"),v("co"),no)}catch(e){}
   $("mtf").style.display="none";$("mtok").innerHTML=`<b>신청이 접수되었습니다.</b><br>접수번호 ${no}<br>매칭 리포트(PDF)를 <b>몇 분 안에</b> ${esc(v("em"))}로 보내 드립니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.<br>협회 담당자가 영업일 3일 안에 ${esc(v("ph"))}로 전화드립니다.`;$("mtok").style.display="block"}
  catch(e){$("mterr").textContent="지금 접수할 수 없습니다. kcstsa@nate.com으로 메일 주시면 바로 연락드립니다.";$("mterr").style.display="block"}
  finally{$("mtbtn").disabled=false}}
@@ -1288,6 +1288,10 @@ footer,.ft{letter-spacing:.01em}
 @media(max-width:900px){#join{padding-top:48px}#join .tit{margin-bottom:24px}#join .tit h2{margin-top:6px!important}.jn{grid-template-columns:1fr;gap:28px}.jn-f{order:-1;position:static;padding:22px 18px}.jn-ops{grid-template-columns:1fr}}
 </style>
 <script id="v5js">
+/* 매칭 리포트 기업당 5회까지 */
+window.KC_MATCH_MAX=5;
+window.kcMatchCount=function(em,co){var d={};try{d=JSON.parse(localStorage.getItem("kcai_match_done")||"{}")}catch(e){}var f=function(k){var x=d[k];return !x?0:Array.isArray(x)?x.length:1};return Math.max(f("e:"+String(em).toLowerCase()),f("c:"+String(co).replace(/\s|\(주\)|㈜|주식회사/g,"")))};
+window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getItem("kcai_match_done")||"{}")}catch(e){}[ "e:"+String(em).toLowerCase(),"c:"+String(co).replace(/\s|\(주\)|㈜|주식회사/g,"")].forEach(function(k){var x=d[k];x=!x?[]:Array.isArray(x)?x:[x];x.push(no);d[k]=x});try{localStorage.setItem("kcai_match_done",JSON.stringify(d))}catch(e){}};
 /* ===== V5 — 1분 통합 신청 =====
  * 한 번 입력 → 체크한 항목마다 같은 구글 시트 DB로 따로 접수
  * 접수번호 머리글은 협회·CKMDM 홈페이지와 같게: KCSTSA-JOIN- / KIC- / CKMDM- / MATCH-
@@ -1351,20 +1355,18 @@ footer,.ft{letter-spacing:.01em}
     if(w.indexOf("ckmdm")>=0){var no3="CKMDM-"+S.ymd+"-"+S.hms;
       jobs.push({k:"ckmdm",no:no3,body:{no:no3,source:"kcai.my CKMDM 참가 신청",src:src?"kcai.my · "+src:"kcai.my",goal:"",stage:"",when:"CKMDM 참가 희망",co:co,ceo:"",nm:nm,pos:"",ph:ph,em:em,web:"",addr:"",ind:ind,prod:prod,msg:"-",member:w.indexOf("join")>=0,summary:"[CKMDM 참가 신청] "+no3+"\n"+base}})}
     if(w.indexOf("match")>=0){
-      var done={};try{done=JSON.parse(localStorage.getItem("kcai_match_done")||"{}")}catch(e){}
-      var ek="e:"+em.toLowerCase(),ck="c:"+co.replace(/\s|\(주\)|㈜|주식회사/g,"");
-      if(done[ek]||done[ck]){skipped="매칭 리포트는 이미 신청하셨습니다 (접수번호 "+e2(done[ek]||done[ck])+"). 기업당 1회 보내 드립니다."}
+      if(kcMatchCount(em,co)>=KC_MATCH_MAX){skipped="매칭 리포트는 기업당 "+KC_MATCH_MAX+"회까지 받으실 수 있어 이번에는 접수하지 않았습니다."}
       else{var no4="MATCH-"+S.ymd+"-"+rnd(),msg="업종: "+ind+"\n주력 제품·기술: "+prod+"\n원하는 중국 파트너: 미선택\n희망 지역: 중국 전역(상관없음)\n통화 가능 시간: 언제든 가능\n안내 메일 수신: 동의";
         jobs.push({k:"match",no:no4,body:{no:no4,kind:"consult",service:"한중 기업매칭",src:src,co:co,nm:nm,ph:ph,em:em,ind:ind,prod:prod,msg:msg,optin:"동의",mcode:window.MCODE||"",summary:"[한중 기업매칭 신청] "+no4+"\n기업명: "+co+"\n담당자: "+nm+"\n연락처: "+ph+"\n이메일: "+em+"\n"+msg+"\n유입 경로: kcai.my 1분 통합 신청"+(src?" · "+src:"")}})}}
     if(w.indexOf("aiw")>=0){var noA="AIW-"+S.ymd+"-"+rnd(),msgA="작성 종류: 회사소개서\n업종: "+ind+"\n주요 제품·기술: "+prod+"\n강점·실적: \n중국에서 찾는 파트너·목적: \n받는 상대: \n제안 내용: ";
-      jobs.push({k:"aiw",no:noA,body:{no:noA,kind:"consult",service:"AI 중문 회사소개서",src:src,co:co,nm:nm,ph:"",em:em,msg:msgA,mcode:window.MCODE||"",summary:"[AI 중문 작성 신청] "+noA+"\n기업명: "+co+"\n담당자: "+nm+"\n이메일: "+em+"\n"+msgA+"\n회원 코드: "+(window.MCODE||"(이번에 가입)")+"\n유입 경로: kcai.my 1분 통합 신청"+(src?" · "+src:"")}})}
+      jobs.push({k:"aiw",no:noA,body:{no:noA,kind:"consult",service:"AI 중문 회사소개서",src:src,co:co,nm:nm,ph:"",em:em,msg:msgA,mcode:window.MCODE||"",summary:"[AI 중문 작성 신청] "+noA+"\n기업명: "+co+"\n담당자: "+nm+"\n이메일: "+em+"\n"+msgA+"\n회원 코드: "+(window.MCODE||"")+"\n유입 경로: kcai.my 1분 통합 신청"+(src?" · "+src:"")}})}
     if(w.indexOf("local")>=0){var noL="ASK-"+S.ymd+"-"+rnd(),svcL=lcs.map(function(x){return LCN[x]}).join("·");
       jobs.push({k:"local",no:noL,body:{no:noL,kind:"consult",service:svcL,src:src,co:co,nm:nm,ph:ph,em:em,msg:"필요한 도움: "+svcL+"\n업종: "+ind+"\n주력 제품: "+(prod||"-"),mcode:window.MCODE||"",summary:"[상담 신청] "+svcL+" · "+noL+"\n"+base}})}
     var ok=[];
     for(var i=0;i<jobs.length;i++){if(await post(jobs[i].body))ok.push(jobs[i]);if(i<jobs.length-1)await new Promise(function(r){setTimeout(r,700)})}
     btn.disabled=false;btn.textContent="한 번에 신청하기";
     if(!ok.length&&jobs.length){er.innerHTML="지금 접수가 되지 않습니다. 잠시 뒤 다시 눌러 주시거나 kcstsa@nate.com 으로 기업명·연락처를 보내 주세요.";er.style.display="block";return}
-    ok.forEach(function(j){if(j.k==="match"){try{var d=JSON.parse(localStorage.getItem("kcai_match_done")||"{}");d["e:"+em.toLowerCase()]=j.no;d["c:"+co.replace(/\s|\(주\)|㈜|주식회사/g,"")]=j.no;localStorage.setItem("kcai_match_done",JSON.stringify(d))}catch(e){}}});
+    ok.forEach(function(j){if(j.k==="match")kcMatchAdd(em,co,j.no)});
     try{localStorage.setItem("kcai_pf",JSON.stringify({co:co,nm:nm,em:em,ph:ph,ind:ind,prod:prod,ag:1}))}catch(e){}
     try{if(typeof gtag==="function")gtag("event","sign_up",{method:"kcai_one_step",items:w.join("|")})}catch(e){}
     $$("jnbox").style.display="none";var box=$$("jnok");box.style.display="block";
@@ -1446,9 +1448,8 @@ footer,.ft{letter-spacing:.01em}
     er.style.display="none";p.ag=1;try{localStorage.setItem("kcai_pf",JSON.stringify(p))}catch(e){}
     var src=(typeof SRC!=="undefined"&&SRC)?SRC:"",mc=window.MCODE||"",d=ymd(),no,body,done="";
     if(K==="match"){
-      var dn={};try{dn=JSON.parse(localStorage.getItem("kcai_match_done")||"{}")}catch(e){}
-      var ek="e:"+p.em.toLowerCase(),ck="c:"+p.co.replace(/\s|\(주\)|㈜|주식회사/g,"");
-      if(dn[ek]||dn[ck]){er.innerHTML="이미 매칭 리포트를 신청하셨습니다 (접수번호 "+e2(dn[ek]||dn[ck])+"). 기업당 1회 보내 드립니다.";er.style.display="block";return}
+      var used=kcMatchCount(p.em,p.co);
+      if(used>=KC_MATCH_MAX){er.innerHTML="매칭 리포트는 기업당 "+KC_MATCH_MAX+"회까지 받으실 수 있습니다. 이미 "+used+"회 신청하셨습니다. 추가 매칭은 담당자 상담으로 도와드립니다.";er.style.display="block";return}
       var want=Array.prototype.slice.call(f.querySelectorAll("input[name=want]")).filter(function(x){return x.checked}).map(function(x){return x.value}).join(", ")||"미선택";
       no="MATCH-"+d+"-"+rnd();var msg="업종: "+p.ind+"\n주력 제품·기술: "+p.prod+"\n원하는 중국 파트너: "+want+"\n희망 지역: "+(f.elements.reg?f.elements.reg.value:"중국 전역(상관없음)")+"\n통화 가능 시간: 언제든 가능\n안내 메일 수신: 동의";
       body={no:no,kind:"consult",service:"한중 기업매칭",src:src,co:p.co,nm:p.nm,ph:p.ph,em:p.em,ind:p.ind,prod:p.prod,msg:msg,optin:"동의",mcode:mc,summary:"[한중 기업매칭 신청] "+no+"\n기업명: "+p.co+"\n담당자: "+p.nm+"\n연락처: "+p.ph+"\n이메일: "+p.em+"\n"+msg+"\n유입 경로: kcai.my 회원 바로 신청"+(src?" · "+src:"")};
@@ -1469,7 +1470,7 @@ footer,.ft{letter-spacing:.01em}
     var b=$$("qkbtn");b.disabled=true;b.textContent="접수 중입니다…";
     var ok=await post(body);b.disabled=false;b.textContent="바로 신청하기";
     if(!ok){er.textContent="지금 접수가 되지 않습니다. 잠시 뒤 다시 눌러 주세요.";er.style.display="block";return}
-    if(K==="match"){try{var dd=JSON.parse(localStorage.getItem("kcai_match_done")||"{}");dd["e:"+p.em.toLowerCase()]=no;dd["c:"+p.co.replace(/\s|\(주\)|㈜|주식회사/g,"")]=no;localStorage.setItem("kcai_match_done",JSON.stringify(dd))}catch(e){}}
+    if(K==="match")kcMatchAdd(p.em,p.co,no);
     try{if(typeof applyProfile==="function")applyProfile()}catch(e){}
     f.style.display="none";$$("qkok").innerHTML='<div class="sent" style="display:block"><b>접수되었습니다.</b> 접수번호 '+e2(no)+'<br>'+done+'</div><button type="button" class="btn btn-line" style="width:100%;margin-top:12px" onclick="qkClose()">닫기</button>';
   };
