@@ -1574,12 +1574,14 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
 .cn{border-radius:0!important;border-left:2px solid var(--blue)!important}
 .cn .ic{border-radius:0!important;background:#FBF1E8!important;color:var(--blue)!important}
 .svmore a,.inds span{box-shadow:none!important}
-/* 휴대폰: 견본 리포트는 버튼 아래에 화면 폭에 맞춰 표시 */
-@media(max-width:900px){
-  .hsample{display:block!important;width:100%;max-width:520px;margin:34px auto 0!important;padding:10px!important;box-sizing:border-box}
+/* 태블릿·휴대폰(한 줄 배치 구간): 견본 리포트는 버튼 아래, 과하게 커지지 않게 */
+@media(max-width:1080px){
+  .hsample{display:block!important;width:100%;max-width:440px;margin:40px auto 0!important;padding:10px!important;box-sizing:border-box;justify-self:center}
   .hsample img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
   .hsample .sp-tag{top:-11px;left:14px;font-size:12px;padding:4px 10px}
   .hsample .hs-cap{font-size:12px;margin-top:8px;text-align:center}
+}
+@media(max-width:900px){
   .hero .in{padding-top:56px!important;padding-bottom:64px!important}
   .hero h1{font-size:31px!important}
   .hero p{font-size:15.5px!important;margin-top:18px!important}
