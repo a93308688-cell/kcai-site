@@ -1686,6 +1686,13 @@ img,video,iframe,table{max-width:100%}
     }
     return '';
   };
+  /* 협회·CKMDM 홈페이지에서 받은 코드로 들어오면(?mc=코드) 자동으로 확인·저장 */
+  (function(){try{var q=new URLSearchParams(location.search),mc=(q.get("mc")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(!/^[A-Z0-9]{4,5}$/.test(mc))return;
+    q.delete("mc");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);
+    var go=function(){try{openCode();document.getElementById("mcin").value=mc;checkMemberCode()}catch(e){}};
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,400)});else setTimeout(go,400);
+  }catch(e){}})();
   window.kcCopy=function(c,b){try{navigator.clipboard.writeText(c);b.textContent="복사했습니다"}catch(e){}};
   window.kcResend=function(em,msgId){
     var m=document.getElementById(msgId);em=String(em||"").trim();
