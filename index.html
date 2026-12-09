@@ -434,7 +434,7 @@ body.nos{overflow:hidden}
 </div></section>
 <div class="mcm" id="mcm" onclick="if(event.target===this)closeCode()"><div class="qcard" id="mcode"><button type="button" class="x" onclick="closeCode()" aria-label="닫기">×</button>
     <h3>회원 코드가 있으신가요?</h3>
-    <p>협회 가입·CKMDM·한중혁신대회 신청 때 메일로 받은 <b>4자리 코드</b>를 입력하세요.</p>
+    <p>협회 가입·CKMDM·한중혁신대회 신청 때 받은 <b>4자리 코드</b>를 입력하세요.</p>
     <form id="mcf" onsubmit="checkMemberCode();return false">
       <label for="mcin" style="position:absolute;left:-9999px">회원 코드</label>
       <input id="mcin" placeholder="AB12" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" oninput="this.value=this.value.toUpperCase()" style="width:100%;border:1px solid #C5CFDB;border-radius:10px;padding:14px;font:inherit;font-size:24px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.35em">
@@ -445,7 +445,10 @@ body.nos{overflow:hidden}
       <li><span class="n">✓</span><div><b>상세 AI 진단 리포트 무료</b><span>추천 서비스·진행 순서·로드맵까지</span></div></li>
       <li><span class="n">✓</span><div><b>협회 담당자 우선 연락</b><span>진단서를 바탕으로 먼저 연락드립니다</span></div></li>
     </ul>
-    <div class="tm">코드가 없으신가요? <a href="#join" onclick="closeCode();openJoin();return false" style="color:var(--blue);font-weight:700">1분 무료 신청</a>을 하시면 바로 메일로 받습니다.</div>
+    <div class="rsd"><b>코드를 잊으셨나요?</b> 가입하신 이메일을 적으시면 그 메일로 다시 보내 드립니다.
+      <form onsubmit="kcResend(this.em.value,'rsdmsg');return false" style="display:flex;gap:6px;margin-top:8px"><input name="em" type="email" placeholder="가입하신 이메일" style="flex:1;min-width:0;border:1px solid #C5CFDB;border-radius:8px;padding:10px;font:inherit;font-size:14px"><button type="submit" class="btn btn-line" style="white-space:nowrap;padding:10px 14px">다시 받기</button></form>
+      <div id="rsdmsg" style="font-size:13px;margin-top:6px;display:none"></div></div>
+    <div class="tm">코드가 없으신가요? <a href="#join" onclick="closeCode();openJoin();return false" style="color:var(--blue);font-weight:700">1분 무료 신청</a>을 하시면 화면에서 바로 받습니다.</div>
   </div></div>
 
 <div class="mcm" id="okm" onclick="if(event.target===this)this.classList.remove('on')"><div class="qcard" style="max-width:460px;text-align:center"><button type="button" class="x" onclick="$('okm').classList.remove('on')" aria-label="닫기">×</button>
@@ -531,7 +534,7 @@ body.nos{overflow:hidden}
           <label class="agree"><input type="checkbox" name="ag" value="Y"><span>개인정보·기업정보 수집 및 이용에 동의합니다. (회원 관리·행사 안내·매칭 상담 목적, 제3자 미제공) <em style="color:var(--blue);font-style:normal">*</em></span></label>
           <div class="err" id="jnerr" role="alert"></div>
           <button type="submit" class="btn btn-blue" id="jnbtn" style="width:100%;margin-top:14px">한 번에 신청하기</button>
-          <p class="jn-note">접수 확인 메일과 4자리 회원 코드가 바로 갑니다.</p>
+          <p class="jn-note">신청하시면 4자리 회원 코드가 이 화면에 바로 나옵니다.</p>
         </form>
       </div>
       <div id="jnok" role="status"></div>
@@ -945,13 +948,13 @@ window.MCODE="";
 function needCode(t){openCode();const m=$("mcmsg");m.style.display="block";m.style.color="#D85E12";m.textContent=t;setTimeout(()=>$("mcin").focus(),400)}
 async function checkMemberCode(){const inp=$("mcin"),m=$("mcmsg"),b=$("mcbtn"),c=(inp.value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
  const say=(ok,t)=>{m.style.display="block";m.style.color=ok?"#0E7A3B":"#BB1932";m.textContent=t};
- if(c.length<4){say(false,"메일로 받은 4자리 코드를 입력해 주세요. 예) AB12");return}
+ if(c.length<4){say(false,"4자리 회원 코드를 입력해 주세요. 예) AB12");return}
  b.disabled=true;say(true,"확인 중입니다…");
  try{const r=await (await fetch(SUBMIT_URL+"?act=code&code="+encodeURIComponent(c))).json();
   if(r&&r.ok){window.MCODE=r.code||c;try{localStorage.setItem("kcai_mcode",window.MCODE);localStorage.setItem("kcai_mco",r.co||"")}catch(e){}showBadge();
    setMember();if(F.elements.co&&!F.elements.co.value&&r.co)F.elements.co.value=r.co;if(LAST&&$("report").style.display==="block"){renderReport()}
    setTimeout(closeCode,2200);say(true,"✓ "+(r.co||"회원")+" 회원으로 확인되었습니다. 진단을 신청하시면 상세 AI 진단 리포트(무료)와 담당자 우선 연락이 적용됩니다.")}
-  else say(false,"등록되지 않은 코드입니다. 메일로 받은 코드를 다시 확인해 주세요.")}
+  else say(false,"등록되지 않은 코드입니다. 코드를 다시 확인하시거나 아래에서 이메일로 다시 받아 주세요.")}
  catch(e){say(false,"지금 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.")}
  finally{b.disabled=false}}
 function showBadge(){const e=$("mbadge");if(!e)return;if(!window.MCODE){e.style.display="none";return}let co="";try{co=localStorage.getItem("kcai_mco")||""}catch(x){}e.textContent="회원: "+(co||window.MCODE.split("-").pop());e.style.display="inline-block"}
@@ -1351,7 +1354,10 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
     $$("join").scrollIntoView({behavior:"smooth",block:"start"});
     setTimeout(function(){var first=["co","nm","ph","em"].map(function(k){return f.elements[k]}).filter(function(x){return !x.value})[0];(first||f.elements.co).focus({preventScroll:true})},650);
   };
-  function post(body){return fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){return true}).catch(function(){return false})}
+  var GOT="",EXIST=false;
+  function post(body){var o={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
+    return fetch(SUBMIT_URL,o).then(function(r){return r.json().catch(function(){return {ok:true}})}).then(function(j){if(j&&j.code&&!GOT)GOT=String(j.code);if(j&&j.existing)EXIST=true;return true})
+      .catch(function(){o.mode="no-cors";return fetch(SUBMIT_URL,o).then(function(){return true}).catch(function(){return false})})}
   window.sendOne=async function(){
     var f=F(),v=function(n){return (f.elements[n].value||"").trim()},miss=[],er=$$("jnerr"),w=picks();
     if(!v("co"))miss.push("기업명");if(!v("nm"))miss.push("담당자 성함");if(!v("ph"))miss.push("휴대폰");
@@ -1367,7 +1373,7 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
     var src=(typeof SRC!=="undefined"&&SRC)?SRC:"",S=stamp(),co=v("co"),nm=v("nm"),ph=v("ph"),em=v("em"),ind=v("ind"),prod=v("prod");
     var withTxt=w.map(function(x){return LBL[x]}).join(", ");
     var base="기업명: "+co+"\n담당자: "+nm+"\n휴대폰: "+ph+"\n이메일: "+em+"\n업종: "+ind+"\n주력 제품: "+(prod||"-")+"\n함께 신청: "+withTxt+"\n접수 경로: kcai.my 1분 통합 신청"+(src?" · "+src:"");
-    var jobs=[],skipped="";
+    var jobs=[],skipped="";GOT="";EXIST=false;
     if(w.indexOf("join")>=0){var no1="KCSTSA-JOIN-"+S.ymd+"-"+rnd();
       jobs.push({k:"join",no:no1,body:{no:no1,kind:"join",service:"협회 가입",member:true,src:src,source:"kcai.my 협회 가입",co:co,nm:nm,em:em,ph:ph,ind:ind,prod:prod,summary:"[협회 기업 회원 가입] "+no1+"\n"+base}})}
     if(w.indexOf("kic")>=0){var no2="KIC-"+S.ymd+"-"+S.hms;
@@ -1396,8 +1402,9 @@ window.kcMatchAdd=function(em,co,no){var d={};try{d=JSON.parse(localStorage.getI
       '<h3 class="ok-h">신청이 접수되었습니다</h3><p><b>'+e2(co)+'</b> '+e2(nm)+'님, 감사합니다.</p>'+
       '<ul>'+ok.map(function(j){return '<li><b>'+LBL[j.k]+'</b><span>'+e2(j.no)+'</span></li>'}).join("")+'</ul>'+
       (skipped?'<p style="color:#7a3d10">'+skipped+'</p>':'')+
-      '<p>접수 확인 메일과 <b>4자리 회원 코드</b>가 <b>'+e2(em)+'</b>로 곧 도착합니다.'+(ok.some(function(j){return j.k==="match"||j.k==="aiw"})?' 매칭 리포트·중문 소개서도 몇 분 안에 같은 주소로 갑니다.':'')+' 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-blue" onclick="openSheet(\'apply\')">AI 진단도 받기 · 클릭 7번</button><button type="button" class="btn btn-line" onclick="openCode()">회원 코드 입력하기</button><a class="btn btn-line" href="#services">회원 서비스 보기</a></div>';
+      kcCodeBox(GOT,EXIST,em,co)+
+      (ok.some(function(j){return j.k==="match"||j.k==="aiw"})?'<p>매칭 리포트·중문 소개서는 몇 분 안에 <b>'+e2(em)+'</b>로 갑니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>':'')+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-blue" onclick="openSheet(\'apply\')">AI 진단도 받기 · 클릭 7번</button><a class="btn btn-line" href="#services">회원 서비스 보기</a></div>';
     box.scrollIntoView({behavior:"smooth",block:"start"});
   };
   function init(){
@@ -1650,5 +1657,48 @@ p,h1,h2,h3,h4,li,a,span,td,th{overflow-wrap:break-word}
 img,video,iframe,table{max-width:100%}
 @media(max-width:560px){.ablinks a{display:inline-block;max-width:100%}.util .r{gap:0;flex-wrap:nowrap}.util .r a{padding:0 6px;white-space:nowrap}.util .in{padding:0 14px}}
 </style>
+<style id="v11css">
+.kc-code{border:2px solid #E8631A;border-radius:12px;background:#FFF8F2;padding:18px 16px;text-align:center;margin:14px 0}
+.kc-code .l{font-size:13px;color:#7a3d10}
+.kc-code .c{font-size:40px;font-weight:800;letter-spacing:.3em;color:#0E2A54;margin:6px 0 4px;padding-left:.3em;font-family:inherit}
+.kc-code .s{font-size:13px;color:#4a5866;line-height:1.7;word-break:keep-all}
+.kc-code .cp{margin-top:8px;font:inherit;font-size:13px;border:1px solid #C5CFDB;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.kc-rs{margin-top:10px;font-size:13px;color:#4a5866}
+.kc-rs button{font:inherit;font-size:13px;border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0}
+.rsd{margin-top:16px;padding:14px;border:1px dashed #C5CFDB;border-radius:10px;font-size:13.5px;color:#33475b;word-break:keep-all}
+</style>
+<script id="v11js">
+/* 2026-12-09: 회원 코드를 화면에 바로 보여 주고(브라우저에 저장), 메일은 보관용으로 함께 보냄. 잊었을 때 이메일로 다시 받기 */
+(function(){
+  var e2=function(x){return String(x==null?"":x).replace(/[<&>"]/g,function(c){return {"<":"&lt;","&":"&amp;",">":"&gt;",'"':"&quot;"}[c]})};
+  window.kcCodeBox=function(code,exist,em,co){
+    if(code){
+      var sc=String(code).split("-").pop();
+      try{localStorage.setItem("kcai_mcode",code);localStorage.setItem("kcai_mco",co||"")}catch(e){}
+      window.MCODE=code;try{showBadge()}catch(e){}try{applyProfile()}catch(e){}
+      return '<div class="kc-code"><div class="l">kcai.my 회원 코드</div><div class="c">'+e2(sc)+'</div>'+
+        '<div class="s">이 기기에는 자동으로 저장되어 다음부터 따로 입력하지 않으셔도 됩니다.<br>같은 코드를 <b>'+e2(em)+'</b>로도 보내 드렸습니다(보관용).</div>'+
+        '<button type="button" class="cp" onclick="kcCopy(\''+e2(sc)+'\',this)">코드 복사</button></div>';
+    }
+    if(exist){
+      return '<div class="kc-code" style="background:#F4F7FB;border-color:#C5CFDB"><div class="s"><b>이미 가입된 이메일입니다.</b><br>회원 코드는 처음 가입하실 때 <b>'+e2(em)+'</b>로 보내 드렸습니다.</div>'+
+        '<div class="kc-rs"><button type="button" onclick="kcResend(\''+e2(em)+'\',\'kcrsok\')">코드를 이 이메일로 다시 받기</button><div id="kcrsok" style="display:none;margin-top:6px"></div></div></div>';
+    }
+    return '';
+  };
+  window.kcCopy=function(c,b){try{navigator.clipboard.writeText(c);b.textContent="복사했습니다"}catch(e){}};
+  window.kcResend=function(em,msgId){
+    var m=document.getElementById(msgId);em=String(em||"").trim();
+    var say=function(ok,t){if(!m)return;m.style.display="block";m.style.color=ok?"#0E7A3B":"#BB1932";m.textContent=t};
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say(false,"이메일 주소를 확인해 주세요.");return}
+    say(true,"보내는 중입니다…");
+    fetch(SUBMIT_URL+"?act=resend&em="+encodeURIComponent(em)).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.wait)say(true,"방금 보내 드렸습니다. 메일함(스팸함 포함)을 확인해 주세요. 다시 받기는 10분 뒤에 됩니다.");
+      else if(j&&j.ok)say(true,"가입하신 이메일이면 회원 코드를 곧 보내 드립니다. 메일함(스팸함 포함)을 확인해 주세요.");
+      else say(false,"이메일 주소를 확인해 주세요.");
+    }).catch(function(){say(false,"지금 보낼 수 없습니다. 잠시 뒤 다시 시도해 주세요.")});
+  };
+})();
+</script>
 </body>
 </html>
